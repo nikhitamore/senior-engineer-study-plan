@@ -13,7 +13,7 @@ export const topics = [
         "body": "An array stores items by position. Practice reading or updating an index, appending, and inserting at the front. Explain why a middle insertion generally shifts elements. Reverse a string by walking inward from both ends. Then solve “longest substring without repeated characters” with a sliding window and test an empty string and repeated characters."
       },
       {
-        "title": "Maps and sets",
+        "title": "Two Sum with a Map",
         "body": "A map stores key–value pairs, while a set tracks membership. Count the frequency of each ID with a Map. Solve Two Sum first by checking every pair, then by storing values you have seen. Explain the expected O(n) time and O(n) extra space of the map version, including what happens with [3, 3] and target 6."
       },
       {

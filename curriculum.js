@@ -88,7 +88,7 @@ Render and commit | Add logs during render and inspect the DOM after commit. Exp
   lesson('react-hooks-state', 'Frontend', 'React Hooks and State Management', `
 Rules of Hooks | Fix a component that calls a hook only on one branch. Explain why hook call order must stay stable.
 Effects and dependencies | Synchronize a component with an external subscription. Include the dependencies and point out which render values the effect reads.
-Cleanup and Strict Mode | Add cleanup for a timer or subscription. In development, observe the extra setup and cleanup cycle and prove that only one subscription remains.
+Cleanup and Strict Mode | Place Strict Mode at the app root in development. Log setup → cleanup → setup and verify that only one subscription remains. Compare with a production build and with Strict Mode enabled only below the root, where the initial extra effect cycle does not run.
 Avoiding unnecessary effects | Replace an effect that derives filtered results with a render-time calculation. Move a post-submit action into its event handler.
 Stale closures | Reproduce a callback that sees an old value. Correct it with a functional update or a properly synchronized dependency.
 Refs | Focus a field with a ref and store a timer handle in another. Show that changing a ref does not request a render.
