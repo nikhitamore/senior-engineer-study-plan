@@ -46,13 +46,16 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
 
 .layout { display: grid; grid-template-columns: 275px minmax(0, 1fr); min-height: calc(100vh - 70px); }
 .sidebar { background: var(--nav); color: var(--nav-ink); padding: 1.65rem 1.15rem 3rem; }
-.sidebar summary { font-size: 1rem; font-weight: 750; color: #fff; cursor: pointer; margin: 0 .65rem .75rem; }
+.sidebar > details > summary { font-size: 1rem; font-weight: 750; color: #fff; cursor: pointer; margin: 0 .65rem .75rem; }
 .nav-link { display: flex; justify-content: space-between; gap: .45rem; padding: .55rem .65rem; color: var(--nav-ink); text-decoration: none; font-size: .86rem; border-radius: 5px; line-height: 1.4; }
 .nav-link:hover { background: #213e4a; }
 .nav-link[aria-current="page"] { background: #294b53; color: #fff; }
 .nav-start { font-weight: 750; }
 .nav-count { color: var(--mint); font-size: .75rem; white-space: nowrap; align-self: center; }
-.nav-group { color: var(--mint); text-transform: uppercase; letter-spacing: .095em; font-size: .68rem; font-weight: 700; padding: 1.1rem .65rem .25rem; }
+.nav-section { margin-top: .36rem; }
+.nav-group { color: var(--mint); font-size: .86rem; font-weight: 700; padding: .5rem .65rem; cursor: pointer; }
+.nav-group:hover { background: #213e4a; border-radius: 5px; }
+.nav-section .nav-link { margin-left: .7rem; }
 
 main { width: min(100%, 1120px); padding: clamp(1.2rem, 4vw, 3.25rem); margin: 0 auto; }
 main:focus { outline: none; }
@@ -102,7 +105,7 @@ h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); letter-spacing: -.025em; }
 @media (max-width: 800px) {
   .layout { display: block; }
   .sidebar { padding: .75rem 1rem; }
-  .sidebar summary { margin: 0; padding: .25rem .15rem; }
+  .sidebar > details > summary { margin: 0; padding: .25rem .15rem; }
   .sidebar nav { margin-top: .4rem; }
 }
 @media (max-width: 470px) {

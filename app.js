@@ -1,10 +1,24 @@
-import { topics } from './topics.js';
+import { topics as originalTopics } from './topics.js';
+import { curriculum } from './curriculum.js';
 
-const groups = ['Coding', 'Backend', 'Frontend', 'Architecture', 'Production', 'Interview'];
+const groups = ['Frontend', 'Node.js', 'Python', 'Databases', 'AI, MCP and Skills', 'Backstage', 'System Design', 'Software Factories', 'Coding', 'Backend', 'Production', 'Interview'];
+const updatedCategories = {
+  'typescript-node': 'Node.js',
+  sql: 'Databases',
+  'system-design': 'System Design',
+  'software-factories': 'Software Factories',
+  'factory-patterns': 'System Design',
+};
+// Keep the original topic IDs and exercise order so saved checkboxes carry over.
+const allTopics = [...curriculum, ...originalTopics.map(topic => ({
+  ...topic,
+  category: updatedCategories[topic.id] ?? topic.category,
+}))];
+const topics = groups.flatMap(group => allTopics.filter(topic => topic.category === group));
 const sessions = [
-  ['Coding', 'Solve Two Sum twice and explain the time and space trade-off.', 'big-o'],
-  ['SQL', 'Find the latest order per customer and reason about the last item in stock.', 'sql'],
-  ['Backend', 'Design an API that handles a retry after a successful but timed-out write.', 'apis'],
+  ['JavaScript', 'Predict what closures capture, then transform and group a list of orders.', 'javascript-fundamentals'],
+  ['React', 'Build a filterable list and form. Explain keys, state ownership, and batching.', 'react-fundamentals'],
+  ['Node.js and SQL', 'Create a validated endpoint and test what happens when two requests compete for the last item.', 'node-api'],
   ['System design', 'Run a 40-minute mock interview on notification delivery.', 'system-design'],
   ['Project stories', 'Rehearse a decision, a production problem, and a mentoring story.', 'project-stories'],
 ];
@@ -69,18 +83,25 @@ function updateOverall() {
 }
 
 function showNavigation(active) {
+  const previouslyOpen = new Set(
+    [...navigation.querySelectorAll('details[open]')].map(section => section.dataset.group),
+  );
   navigation.replaceChildren();
   const overview = anchor('Start here', '#overview', 'nav-link nav-start');
   if (!active) overview.setAttribute('aria-current', 'page');
   navigation.append(overview);
   for (const group of groups) {
-    navigation.append(element('div', 'nav-group', group));
+    const section = element('details', 'nav-section');
+    section.dataset.group = group;
+    section.open = group === (active?.category ?? 'Frontend') || previouslyOpen.has(group);
+    section.append(element('summary', 'nav-group', group));
     for (const topic of topics.filter(item => item.category === group)) {
       const link = anchor(topic.title, `#${topic.id}`, 'nav-link');
       if (active?.id === topic.id) link.setAttribute('aria-current', 'page');
       link.append(element('span', 'nav-count', `${countDone(topic)}/${topic.tasks.length}`));
-      navigation.append(link);
+      section.append(link);
     }
+    navigation.append(section);
   }
 }
 
@@ -89,7 +110,7 @@ function showOverview() {
   hero.append(element('p', 'eyebrow', 'Senior software engineer interviews'));
   hero.append(element('h1', '', 'Interview Study Plan'));
   hero.append(element('p', 'hero-description', 'Practice one concrete task at a time, from writing a solution in a blank editor to defending a system design out loud.'));
-  hero.append(anchor('Start with Big O, arrays and maps', '#big-o', 'button'));
+  hero.append(anchor('Start with JavaScript fundamentals', '#javascript-fundamentals', 'button'));
   main.append(hero);
 
   const start = element('section', 'start-section');
@@ -106,10 +127,8 @@ function showOverview() {
     list.append(item);
   }
   start.append(list);
-  main.append(start);
-
   const browse = element('section', 'browse-section');
-  browse.append(element('h2', '', 'Browse by topic'));
+  browse.append(element('h2', '', 'Study areas'));
   const grid = element('div', 'topic-grid');
   for (const group of groups) {
     const card = element('section', 'group-card');
@@ -124,7 +143,7 @@ function showOverview() {
     grid.append(card);
   }
   browse.append(grid);
-  main.append(browse);
+  main.append(start, browse);
 }
 
 function showTopic(topic) {
@@ -132,7 +151,7 @@ function showTopic(topic) {
   intro.append(anchor('← Study plan', '#overview', 'back-link'));
   intro.append(element('p', 'eyebrow', topic.category));
   intro.append(element('h1', '', topic.title));
-  intro.append(element('p', 'section-description', topic.priority));
+  if (topic.priority) intro.append(element('p', 'section-description', topic.priority));
   if (topic.intro) intro.append(element('p', 'topic-intro', topic.intro));
   main.append(intro);
 
